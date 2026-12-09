@@ -4,17 +4,17 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
-<title>Northern Scientific — QuickBooks Export Builder</title>
+<title>Northern Scientific — QuickBooks Export</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 :root{--ink:#0f1b2d;--ink2:#52627a;--line:#e4e9f0;--navy:#12355b;--teal:#1f8a7a;--amber:#b4791a;
- --amberbg:#fdf6e8;--green:#1f8a4c;--greenbg:#eef7f0;--red:#b4322b;--bg:#f6f8fb;--card:#fff}
+ --amberbg:#fdf6e8;--green:#1f8a4c;--greenbg:#eef7f0;--red:#b4322b;--redbg:#fdeeee;--bg:#f6f8fb;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:var(--navy);color:#fff;padding:16px 28px}
 header h1{font-size:17px;margin:0;font-weight:650}
-header p{margin:4px 0 0;opacity:.75;font-size:12px}
-main{max-width:920px;margin:0 auto;padding:22px}
+header p{margin:4px 0 0;opacity:.78;font-size:12px}
+main{max-width:940px;margin:0 auto;padding:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
 .step{font-weight:700;color:var(--navy);margin:0 0 10px}
 .drop{display:flex;align-items:center;gap:12px;border:1.5px dashed #c3cedd;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fbfcfe}
@@ -22,16 +22,22 @@ main{max-width:920px;margin:0 auto;padding:22px}
 .drop .lbl{font-weight:600}.drop small{color:var(--ink2)}
 .drop input{margin-left:auto}
 .drop .tick{margin-left:auto;color:var(--green);font-weight:700}
-.row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
-label.fld{font-size:13px;color:var(--ink2)}
-input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;width:120px}
-.btn{border:0;background:var(--teal);color:#fff;padding:11px 18px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer}
+.btn{border:0;background:var(--teal);color:#fff;padding:12px 20px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.big{font-size:15px;padding:13px 24px}
 .hide{display:none}
+.recon{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 14px}
+.recon .ln{display:flex;justify-content:space-between;width:100%;padding:9px 16px;border-bottom:1px solid #eef2f7}
+.recon .ln:last-child{border-bottom:0}
+.recon .ln.tot{font-weight:800;font-size:15px;background:#f8fafc}
+.recon .ln .v{font-variant-numeric:tabular-nums}
+.verdict{padding:14px 18px;border-radius:10px;font-weight:700;margin:4px 0 16px;font-size:15px}
+.verdict.ok{background:var(--greenbg);color:#14502e;border-left:5px solid var(--green)}
+.verdict.bad{background:var(--redbg);color:#7a1e18;border-left:5px solid var(--red)}
 .kpi{display:inline-block;margin-right:22px}.kpi .n{font-size:22px;font-weight:720}.kpi .l{font-size:12px;color:var(--ink2)}
 .flag{background:var(--amberbg);border-left:4px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
-.good{background:var(--greenbg);border-left:4px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.good{background:var(--greenbg);border-left:4px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 th{text-align:left;color:var(--ink2);font-size:11px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}
 td{padding:6px 8px;border-bottom:1px solid #f0f3f7}
@@ -60,41 +66,42 @@ code{background:#eef2f7;padding:1px 5px;border-radius:4px}
    else document.getElementById('ge').textContent='Incorrect username or password';});})();
 </script>
 <header>
-  <h1>Northern Scientific — QuickBooks Export Builder</h1>
-  <p>Drop the tracker, login sheet &amp; customer list → get the QuickBooks invoice file. Runs in your browser; nothing is uploaded.</p>
+  <h1>Northern Scientific — QuickBooks Export</h1>
+  <p>Drop your three sheets → get the QuickBooks invoice file, reconciled to your tracker total. Runs in your browser; nothing is uploaded anywhere.</p>
 </header>
 <main>
   <div class="card">
-    <p class="step">1 · Drop the three files</p>
-    <div class="drop" id="d_trk"><div><span class="lbl">Invoice Tracker</span> <small>(.xlsx)</small></div><input type="file" id="f_trk" accept=".xlsx"></div>
+    <p class="step">1 · Drop your three sheets</p>
+    <div class="drop" id="d_trk"><div><span class="lbl">Invoice Tracker</span> <small>(.xlsx — has the amounts &amp; the batch total)</small></div><input type="file" id="f_trk" accept=".xlsx"></div>
     <div class="drop" id="d_log"><div><span class="lbl">Sample Login sheet</span> <small>(.xlsm — has the login dates)</small></div><input type="file" id="f_log" accept=".xlsm,.xlsx"></div>
-    <div class="drop" id="d_cus"><div><span class="lbl">QuickBooks Customer list</span> <small>(.xls / .xlsx export)</small></div><input type="file" id="f_cus" accept=".xls,.xlsx"></div>
+    <div class="drop" id="d_cus"><div><span class="lbl">QuickBooks Customer list</span> <small>(.xls / .xlsx — your QBO customer export)</small></div><input type="file" id="f_cus" accept=".xls,.xlsx"></div>
   </div>
   <div class="card">
-    <p class="step">2 · Which samples to invoice</p>
-    <div class="row">
-      <div><label class="fld">From sample #</label><br><input type="text" id="from" placeholder="e.g. 14481"></div>
-      <div><label class="fld">To sample #</label><br><input type="text" id="to" placeholder="e.g. 14560"></div>
-      <button class="btn" id="build" disabled>Build QuickBooks files</button>
-    </div>
+    <p class="step">2 · Build the invoices</p>
+    <button class="btn big" id="build" disabled>Build QuickBooks file</button>
     <div id="log"></div>
+    <p style="color:var(--ink2);font-size:12px;margin:10px 0 0">The batch is read straight from your tracker — the <b>“… to … totaling”</b> line at the top and its total. Amounts come from your tracker exactly as you entered them; nothing is re-priced.</p>
   </div>
   <div class="card hide" id="results">
-    <p class="step">3 · Review &amp; download</p>
-    <div id="kpis"></div>
+    <p class="step">3 · Check the number, then download</p>
+    <div id="verdict"></div>
+    <div class="recon" id="recon"></div>
+    <div id="kpis" style="margin-bottom:8px"></div>
     <div id="checks"></div>
     <div style="margin-top:14px">
-      <button class="btn" id="dlBulk">Download bulk invoices (.csv)</button>
-      <button class="btn sec" id="dlGrp">Download grouped COCs (.csv)</button>
+      <button class="btn" id="dlBulk">Download QuickBooks invoices (.csv)</button>
+      <button class="btn sec" id="dlGrp">Download grouped multi-sample COCs (.csv)</button>
+      <button class="btn sec" id="dlCr">Download credit memo (.csv)</button>
     </div>
   </div>
 </main>
 <script>
-const MAP = {"1532774 (FireGold)": "1532774 B.C. LTD. FireGold Brands", "1532774 BC LTD": "1532774 B.C. LTD. FireGold Brands", "1532774 BC Ltd": "1532774 B.C. LTD. FireGold Brands", "1550805 B.C. Ltd": "1550805 B.C. L.T.D", "1550805 BC LTD": "1550805 B.C. L.T.D", "Adastra Holdings Ltd.": "Adastra", "Canadian National Pharma": "Canadian National Pharma Group Inc.", "Canadian National Pharma G.": "Canadian National Pharma Group Inc.", "Canadian National Pharma Group": "Canadian National Pharma Group Inc.", "Carbon Extracts": "Carbon Extracts Inc.", "Dunesberry Farms": "Dunesberry Farms Ltd.", "Dunesberry Farms Ltd": "Dunesberry Farms Ltd.", "Dunn Cannabis": "Dunn Cannabis Inc.", "Dymond Concentrates (1253486 BC Ltd)": "Dymond Concentrates Ltd 1253486 BC", "EYBNA": "Eybna Technologies", "Elevate Wellness Inc": "Elevate Wellness Inc.", "Fisher Family Farm": "Fisher Family Farm 102002643 Saskatchewan Ltd", "Grey Bruce Farms Inc": "Grey Bruce Farms Incorporated", "High Hopes Cannabis Inc": "High Hopes Cannabis Inc.", "High Hopes Farms": "High Hopes Cannabis Inc.", "JBuds": "JBuds Craft Cannabis LTD.", "Leisure Club": "Leisure Club Inc.", "Newline Ventures": "Newline Ventures Inc", "Nextleaf Solutions": "Nextleaf Labs Ltd.", "Nighthawk Cannabis Inc": "Nighthawk Cannabis Inc.", "P Town - Bart": "1409233 B.C. Ltd.", "Pantheon Cannabis Group": "Pantheon Cannabis Group Inc.", "Purely Grown Organics ltd": "Purely Grown Organics Ltd.", "Rosebud Productions Inc": "Rosebud Productions Inc.", "Stack 306": "Stacks 306", "The Flowr Group Inc.": "The Flowr Group (Okanagan) Inc.", "Token Naturals Ltd": "Token Naturals LTD", "Tumbleweed Farms Corp": "Tumbleweed Farms Corp.", "LLC - Leqamel Cannabis Corp": "Jake Webb", "Canna Frogs": "CannaFrogs"};
+const MAP = {"1532774 (FireGold)": "1532774 B.C. LTD. FireGold Brands", "1532774 BC LTD": "1532774 B.C. LTD. FireGold Brands", "1532774 BC Ltd": "1532774 B.C. LTD. FireGold Brands", "1550805 B.C. Ltd": "1550805 B.C. L.T.D", "1550805 BC LTD": "1550805 B.C. L.T.D", "1550805 BC Ltd. (Ben)": "1550805 B.C. L.T.D", "Adastra Holdings Ltd.": "Adastra", "Canadian National Pharma": "Canadian National Pharma Group Inc.", "Canadian National Pharma G.": "Canadian National Pharma Group Inc.", "Canadian National Pharma Group": "Canadian National Pharma Group Inc.", "Carbon Extracts": "Carbon Extracts Inc.", "Dunesberry Farms": "Dunesberry Farms Ltd.", "Dunesberry Farms Ltd": "Dunesberry Farms Ltd.", "Dunn Cannabis": "Dunn Cannabis Inc.", "Dymond Concentrates (1253486 BC Ltd)": "Dymond Concentrates Ltd 1253486 BC", "Dymond Concentrates": "Dymond Concentrates Ltd 1253486 BC", "EYBNA": "Eybna Technologies", "Eybna Technologies": "Eybna Technologies", "Elevate Wellness Inc": "Elevate Wellness Inc.", "Fisher Family Farm": "Fisher Family Farm 102002643 Saskatchewan Ltd", "Grey Bruce Farms Inc": "Grey Bruce Farms Incorporated", "Grey Bruce Farms": "Grey Bruce Farms Incorporated", "High Hopes Cannabis Inc": "High Hopes Cannabis Inc.", "High Hopes Farms": "High Hopes Cannabis Inc.", "JBuds": "JBuds Craft Cannabis LTD.", "Leisure Club": "Leisure Club Inc.", "Leisure Club Inc": "Leisure Club Inc.", "Newline Ventures": "Newline Ventures Inc", "Nextleaf Solutions": "Nextleaf Labs Ltd.", "Nextleaf Labs": "Nextleaf Labs Ltd.", "Nextleaf Labs Ltd": "Nextleaf Labs Ltd.", "Nighthawk Cannabis Inc": "Nighthawk Cannabis Inc.", "P Town - Bart": "1409233 B.C. Ltd.", "Pantheon Cannabis Group": "Pantheon Cannabis Group Inc.", "Purely Grown Organics ltd": "Purely Grown Organics Ltd.", "Purely Grown Organics": "Purely Grown Organics Ltd.", "Rosebud Productions Inc": "Rosebud Productions Inc.", "Rosebud Productions": "Rosebud Productions Inc.", "Stack 306": "Stacks 306", "The Flowr Group Inc.": "The Flowr Group (Okanagan) Inc.", "The Flowr Group": "The Flowr Group (Okanagan) Inc.", "Token Naturals Ltd": "Token Naturals LTD", "Token Naturals LTD": "Token Naturals LTD", "Tumbleweed Farms Corp": "Tumbleweed Farms Corp.", "LLC - Leqamel Cannabis Corp": "Jake Webb", "Canna Frogs": "CannaFrogs"};
 const GST = 0.05;
-const F = {}; // parsed workbooks
+const F = {};
 const $ = id=>document.getElementById(id);
 const log = m=>{ $('log').textContent += m+"\n"; };
+const money = n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
 function wire(inputId, dropId, key){
   $(inputId).addEventListener('change', async e=>{
@@ -112,9 +119,8 @@ wire('f_trk','d_trk','trk'); wire('f_log','d_log','log'); wire('f_cus','d_cus','
 
 const norm = s => String(s==null?'':s).trim();
 const sidNorm = s => norm(s).replace(/\s+/g,'');
-const baseNum = s => { const m=String(s).match(/(\d+)/); return m?+m[1]:NaN; };
 const pad = n => String(n).padStart(2,'0');
-// TZ-safe: Excel date serials and Date objects both read via UTC → no day-shift
+// TZ-safe: Excel serials & Date objects both read via UTC → no day-shift
 function fmtDate(v){
   if(v==null||v==='') return '';
   if(typeof v==='number'){ const d=new Date(Math.round((v-25569)*86400000)); return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth()+1)}/${d.getUTCFullYear()}`; }
@@ -122,21 +128,49 @@ function fmtDate(v){
   return '';
 }
 
-function parseTracker(wb, fromN, toN){
+// Read the tracker: find the batch note + stated total, then select the contiguous
+// top block bounded by the batch's end-marker. Amounts are used verbatim (col H).
+// Columns (0-idx in the row array): 1=Sample ID, 3=Client, 4=COC#, 5=Invoice#, 6=Date, 7=Amount
+function parseTracker(wb){
   const ws=wb.Sheets[wb.SheetNames[0]];
   const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true});
-  const out=[]; const seen=new Set();
-  for(const r of rows){
-    const sid=norm(r[1]), client=norm(r[3]), coc=norm(r[4]); let amt=r[7];
-    if(sid==='' && client==='') continue;
-    amt=typeof amt==='number'?amt:parseFloat(amt);
-    if(isNaN(amt)) continue;
-    const n=baseNum(sid);
-    if(isNaN(n)||n<fromN||n>toN) continue;
-    const k=sidNorm(sid); if(seen.has(k)) continue; seen.add(k);
-    out.push({sid, client, coc:(coc.toLowerCase()==='none'?'':coc), amt});
+  // 1) batch note "<A> to <B> totaling" + nearest big number = stated total
+  let mk=null, statedTotal=null;
+  for(let i=0;i<Math.min(rows.length,12);i++){
+    const r=rows[i]||[];
+    for(const cell of r){
+      if(typeof cell==='string'){ const m=cell.match(/([0-9][\w.\- ]*?)\s+to\s+([\w.\- ]*?[0-9])\b/i);
+        if(m && !mk) mk=[sidNorm(m[1]), sidNorm(m[2])]; }
+    }
+    for(const cell of r){ if(typeof cell==='number' && cell>1000 && cell<9999999 && statedTotal==null) statedTotal=cell; }
+    if(mk && statedTotal!=null) break;
   }
-  return out;
+  // 2) find header row (col B == "Sample ID"), data starts after it
+  let hdr=-1;
+  for(let i=0;i<Math.min(rows.length,20);i++){ if(norm((rows[i]||[])[1]).toLowerCase()==='sample id'){hdr=i;break;} }
+  if(hdr<0) hdr=4;
+  // 3) walk the top block; stop after the end-marker row (inclusive)
+  const block=[], credit=[]; let started=false, stopMk=null;
+  for(let i=hdr+1;i<rows.length;i++){
+    const r=rows[i]||[];
+    const sid=norm(r[1]), client=norm(r[3]), coc=norm(r[4]), inv=norm(r[5]), date=r[6];
+    let amt=r[7]; amt=typeof amt==='number'?amt:parseFloat(amt);
+    if(sid==='' && client==='' && isNaN(amt)) continue;         // blank spacer row
+    if(isNaN(amt)) amt=0;
+    const k=sidNorm(sid);
+    if(!started){ started=true; // first data row = top of batch; pick the OTHER marker as the stop
+      if(mk) stopMk = (mk[0]===k)?mk[1]:mk[0];
+    }
+    block.push({sid, client, coc:(coc.toLowerCase()==='none'?'':coc), inv, trackerDate:date, amt});
+    if(stopMk && k===stopMk) break;                              // reached batch end marker
+    if(!stopMk && i>hdr+600) break;                              // safety cap if no marker
+  }
+  // 4) credit rows: anywhere the Invoice# says "credit" (e.g. Pure Sunfarms credit-back)
+  for(let i=hdr+1;i<rows.length;i++){
+    const r=rows[i]||[]; const inv=norm(r[5]); let amt=r[7]; amt=typeof amt==='number'?amt:parseFloat(amt);
+    if(/credit/i.test(inv) && !isNaN(amt)) credit.push({sid:norm(r[1]), client:norm(r[3]), coc:norm(r[4]), amt, reason:inv});
+  }
+  return {block, credit, statedTotal, mk};
 }
 function parseLogin(wb){
   const m={};
@@ -144,9 +178,9 @@ function parseLogin(wb){
     if(['Analysis_List','Location','Customer_List','Stat Holidays 2026'].includes(name)) continue;
     const ws=wb.Sheets[name]; if(!ws||!ws['!ref']) continue;
     const ref=XLSX.utils.decode_range(ws['!ref']);
-    const endR=Math.min(ref.e.r,5000);   // cap: sheets pad to ~1M rows; a month never exceeds this
+    const endR=Math.min(ref.e.r,5000);
     const range=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:endR,c:13}});
-    const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,range});   // raw serials → TZ-safe dates
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,range});
     for(let i=4;i<rows.length;i++){
       const r=rows[i]; if(!r) continue;
       const sid=r[12], ld=r[4];
@@ -164,67 +198,87 @@ function parseCustomers(wb){
   for(let i=1;i<rows.length;i++){ const n=norm(rows[i]&&rows[i][0]); if(n) set.add(n); }
   return set;
 }
-function csv(rows){ return rows.map(r=>r.map(c=>`"${String(c==null?'':c).replace(/"/g,'""')}"`).join(',')).join('\n'); }
+function csvOf(rows){ return rows.map(r=>r.map(c=>`"${String(c==null?'':c).replace(/"/g,'""')}"`).join(',')).join('\n'); }
 const HDR=["*InvoiceNo","*Customer","*InvoiceDate","*DueDate","Terms","Location","Memo","Item(Product/Service)","ItemDescription","ItemQuantity","ItemRate","*ItemAmount","*ItemTaxCode","ItemTaxAmount","Note to customer"];
 
-let BULK='', GRP='';
+let BULK='', GRP='', CR='';
 $('build').onclick=()=>{
-  $('log').textContent='';
-  const fromN=baseNum($('from').value), toN=baseNum($('to').value);
-  if(isNaN(fromN)||isNaN(toN)){ log('⚠ enter a valid From and To sample #'); return; }
-  log('building for samples '+fromN+'–'+toN+' …');
-  let rows, logdates, qbo;
-  try{
-    rows=parseTracker(F.trk, fromN, toN);
-    logdates=parseLogin(F.log);
-    qbo=parseCustomers(F.cus);
-  }catch(err){ log('✖ parse error: '+err.message); return; }
-  if(!rows.length){ log('⚠ no billable rows found in that sample range'); return; }
+  $('log').textContent=''; $('results').classList.add('hide');
+  let T, logdates, qbo;
+  try{ T=parseTracker(F.trk); logdates=parseLogin(F.log); qbo=parseCustomers(F.cus); }
+  catch(err){ log('✖ could not read a file: '+err.message); return; }
+  if(!T.block.length){ log('⚠ could not find the batch in the tracker.'); return; }
+  log('batch: '+(T.mk?T.mk.join(' → '):'(top block)')+' · '+T.block.length+' rows · tracker total '+(T.statedTotal!=null?money(T.statedTotal):'(not found)'));
+
+  // split: billable samples (have a sample ID) vs manual (no sample ID, e.g. Spectrum)
+  const samples = T.block.filter(r=>r.sid!=='');
+  const manual  = T.block.filter(r=>r.sid==='' && (r.client!=='' || r.amt));
   // map customers + dates
-  const unmatched=new Map(), nodate=[];
-  for(const r of rows){
+  const unmatched=new Map(), nodate=[], rushRetest=[];
+  for(const r of samples){
     r.cust = MAP[r.client] || r.client;
-    if(!qbo.has(r.cust)) unmatched.set(r.cust, r.client);
-    r.date = fmtDate(logdates[sidNorm(r.sid)]);
+    if(r.cust && !qbo.has(r.cust)) unmatched.set(r.cust, r.client);
+    const ld=logdates[sidNorm(r.sid)];
+    r.date = fmtDate(ld!=null?ld:r.trackerDate);          // login date, else tracker's own date
     if(!r.date) nodate.push(r.sid);
   }
+  // reconciliation
+  const blockGross = T.block.reduce((s,r)=>s+(r.amt||0),0);
+  const manualSum  = manual.reduce((s,r)=>s+(r.amt||0),0);
+  const creditSum  = T.credit.reduce((s,r)=>s+(r.amt||0),0);
+  const invoiced   = samples.reduce((s,r)=>s+(r.amt||0),0);   // what the QBO file bills (pre-tax)
+  const net        = blockGross - creditSum;                  // should equal Zack's tracker total
+  const diff       = (T.statedTotal!=null)? (net - T.statedTotal) : null;
+
   // group by COC
-  const by={}; rows.forEach(r=>{ const k=r.coc||('__'+r.sid); (by[k]=by[k]||[]).push(r); });
+  const by={}; samples.forEach(r=>{ const k=r.coc||('__'+r.sid); (by[k]=by[k]||[]).push(r); });
   const single=[], groups=[];
   for(const k in by){ (by[k].length>1 && by[k][0].coc ? groups : single).push(by[k]); }
-  const body=r=>[r.cust,r.date,'','', '', r.coc,'Lab Testing',(r.sid?`Lab testing — sample ${r.sid}`:'Lab testing'),1,r.amt,r.amt,'GST',Math.round(r.amt*GST*100)/100,''];
-  // bulk (single)
-  const b=[HDR]; single.flat().forEach(r=>b.push(['',...body(r)]));
-  BULK=csv(b);
-  // grouped
+  const tax=r=>Math.round(r.amt*GST*100)/100;
+  const body=r=>[r.cust,r.date,'','', '', r.coc,'Lab Testing',(r.sid?`Lab testing — sample ${r.sid}`:'Lab testing'),1,r.amt,r.amt,'GST',tax(r),''];
+  const b=[HDR]; single.flat().forEach(r=>b.push(['',...body(r)])); BULK=csvOf(b);
   const g=[HDR]; groups.forEach((ls,i)=>{ const ph='ASSIGN-'+(i+1);
     ls.forEach((r,j)=>{ const bd=body(r);
-      g.push(j===0?[ph,...bd]:[ph,'','','','','',bd[5],'Lab Testing',bd[7],1,r.amt,r.amt,'GST',Math.round(r.amt*GST*100)/100,'']); }); });
-  GRP=csv(g);
-  // validation
-  const total=rows.reduce((s,r)=>s+r.amt,0);
-  const tax=rows.reduce((s,r)=>s+Math.round(r.amt*GST*100)/100,0);
+      g.push(j===0?[ph,...bd]:[ph,'','','','','',bd[5],'Lab Testing',bd[7],1,r.amt,r.amt,'GST',tax(r),'']); }); });
+  GRP=csvOf(g);
+  const cr=[["Customer","Sample ID","COC #","Credit Amount","Reason"]];
+  T.credit.forEach(r=>cr.push([MAP[r.client]||r.client, r.sid, r.coc, r.amt, r.reason])); CR=csvOf(cr);
+
+  // verdict
+  let v='';
+  if(T.statedTotal==null){ v=`<div class="verdict bad">⚠ Couldn't find a batch total in the tracker to check against. Review the lines below before importing.</div>`; }
+  else if(Math.abs(diff)<0.005){ v=`<div class="verdict ok">✓ Reconciles to your tracker exactly — ${money(T.statedTotal)}. Safe to import.</div>`; }
+  else { v=`<div class="verdict bad">✗ Off your tracker total by ${money(Math.abs(diff))} (${diff>0?'too high':'too low'}). Do not import yet — check the flags below.</div>`; }
+  $('verdict').innerHTML=v;
+  $('recon').innerHTML=
+    `<div class="ln"><span>Batch block (your tracker, as entered)</span><span class="v">${money(blockGross)}</span></div>`+
+    (manualSum?`<div class="ln"><span>− Handled manually (no sample ID, e.g. Spectrum)</span><span class="v">−${money(manualSum).slice(1)}</span></div>`:'')+
+    (creditSum?`<div class="ln"><span>− Credits (e.g. Pure Sunfarms)</span><span class="v">−${money(creditSum).slice(1)}</span></div>`:'')+
+    `<div class="ln"><span><b>Net billed (matches your tracker total)</b></span><span class="v">${money(net)}</span></div>`+
+    `<div class="ln tot"><span>In the QuickBooks file below (pre-tax)</span><span class="v">${money(invoiced)}</span></div>`;
   $('kpis').innerHTML=
-    `<span class="kpi"><div class="n">${single.flat().length}</div><div class="l">bulk invoices</div></span>`+
+    `<span class="kpi"><div class="n">${single.flat().length}</div><div class="l">single invoices</div></span>`+
     `<span class="kpi"><div class="n">${groups.length}</div><div class="l">grouped COCs</div></span>`+
-    `<span class="kpi"><div class="n">$${total.toLocaleString(undefined,{minimumFractionDigits:2})}</div><div class="l">total (pre-credit)</div></span>`+
-    `<span class="kpi"><div class="n">$${tax.toLocaleString(undefined,{minimumFractionDigits:2})}</div><div class="l">GST 5%</div></span>`;
+    `<span class="kpi"><div class="n">${money(samples.reduce((s,r)=>s+tax(r),0))}</div><div class="l">GST 5%</div></span>`;
   let c='';
-  if(unmatched.size){ let t='<table><tr><th>Tracker name</th><th>Not found in QuickBooks list</th></tr>';
-    unmatched.forEach((raw,cust)=>t+=`<tr><td>${raw}</td><td class="mono">${cust}</td></tr>`); t+='</table>';
-    c+=`<div class="flag"><b>⚠ ${unmatched.size} customer(s) don't match your QuickBooks list</b> — add them in QB or fix the name, or they'll create duplicates.${t}</div>`; }
-  else c+=`<div class="good">✓ all customers match your QuickBooks list exactly</div>`;
+  if(manual.length) c+=`<div class="flag"><b>${manual.length} line(s) have no sample ID — invoice these manually</b> (as agreed): ${manual.map(r=>`${r.client||'?'} ${money(r.amt)}`).join(', ')}.</div>`;
+  if(unmatched.size){ let t='<table><tr><th>Needs this QuickBooks name</th><th>Tracker name</th></tr>';
+    unmatched.forEach((raw,cust)=>t+=`<tr><td class="mono">${cust}</td><td>${raw}</td></tr>`); t+='</table>';
+    c+=`<div class="flag"><b>⚠ ${unmatched.size} customer(s) aren't in your QuickBooks list</b> — add them in QB first, or they'll create duplicates.${t}</div>`; }
+  else c+=`<div class="good">✓ every customer matches your QuickBooks list</div>`;
   if(nodate.length) c+=`<div class="flag"><b>⚠ ${nodate.length} sample(s) have no login date</b> — fill the Invoice Date before import: <code>${nodate.join(', ')}</code></div>`;
-  else c+=`<div class="good">✓ every invoice has a login date</div>`;
+  else c+=`<div class="good">✓ every invoice has a date</div>`;
   if(groups.length) c+=`<div class="flag"><b>${groups.length} multi-sample COC(s)</b> in the grouped file — replace <code>ASSIGN-n</code> with your invoice numbers before importing those.</div>`;
   $('checks').innerHTML=c;
+  $('dlCr').style.display = T.credit.length? '' : 'none';
   $('results').classList.remove('hide');
-  log('✓ done — '+rows.length+' line items.');
+  log('✓ done.');
 };
 function dl(name,text){ const b=new Blob([text],{type:'text/csv'}); const u=URL.createObjectURL(b);
   const a=document.createElement('a'); a.href=u; a.download=name; a.click(); URL.revokeObjectURL(u); }
 $('dlBulk').onclick=()=>dl('QuickBooks-invoices.csv', BULK);
 $('dlGrp').onclick=()=>dl('QuickBooks-grouped-COCs.csv', GRP);
+$('dlCr').onclick=()=>dl('QuickBooks-credit-memo.csv', CR);
 </script>
 </body>
 </html>
