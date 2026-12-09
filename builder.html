@@ -219,7 +219,8 @@ $('build').onclick=()=>{
     r.cust = MAP[r.client] || r.client;
     if(r.cust && !qbo.has(r.cust)) unmatched.set(r.cust, r.client);
     const ld=logdates[sidNorm(r.sid)];
-    r.date = fmtDate(ld!=null?ld:r.trackerDate);          // login date, else tracker's own date
+    const cocM=String(r.coc||'').match(/\b(20\d{2})(\d{2})(\d{2})\b/);
+    r.date = (ld!=null?fmtDate(ld):'') || fmtDate(r.trackerDate) || (cocM?`${cocM[3]}/${cocM[2]}/${cocM[1]}`:'');  // login date → tracker date → COC date
     if(!r.date) nodate.push(r.sid);
   }
   // reconciliation
